@@ -43,6 +43,7 @@
     <orderEntry type="library" scope="PROVIDED" name="date (v3.5.1, mise: 4.0.2) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="debug (v1.11.1, mise: 4.0.2) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="devise (v5.0.3, mise: 4.0.2) [gem]" level="application" />
+    <orderEntry type="library" scope="PROVIDED" name="devise-bootstrap-views (v1.1.0, mise: 4.0.2) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="dotenv (v3.2.0, mise: 4.0.2) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="drb (v2.2.3, mise: 4.0.2) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="ed25519 (v1.4.0, mise: 4.0.2) [gem]" level="application" />
