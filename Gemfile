@@ -4,7 +4,8 @@ source "https://rubygems.org"
 gem "rails", "~> 8.1.3"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
-
+# Use sqlite3 as the database for Active Record
+gem "sqlite3", ">= 2.1"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
@@ -13,12 +14,13 @@ gem "importmap-rails"
 gem "turbo-rails"
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem "stimulus-rails"
+# Bundle and process CSS [https://github.com/rails/cssbundling-rails]
+gem "cssbundling-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
-gem 'devise'
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
@@ -57,8 +59,6 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
-  # Use sqlite3 as the database for Active Record
-  gem "sqlite3", ">= 2.1"
 end
 
 group :test do
@@ -67,11 +67,6 @@ group :test do
   gem "selenium-webdriver"
 end
 
-group :production do
-  gem "pg"
-end
-gem "cssbundling-rails", "~> 1.4"
-
-gem "jsbundling-rails", "~> 1.3"
-
-gem "devise-bootstrap-views", "~> 1.1"
+gem "font-awesome-rails"
+gem 'devise'
+gem 'devise-bootstrap-views', '~> 1.0'

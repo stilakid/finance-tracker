@@ -1,0 +1,36 @@
+Arguments: 
+  /Users/juben/.local/share/mise/installs/node/25.9.0/bin/node /Users/juben/.yarn/bin/yarn.js add sass postcss postcss-cli
+
+PATH: 
+  /Users/juben/.local/share/mise/installs/ruby/4.0.2/bin:/Users/juben/.local/share/mise/installs/node/25.9.0/bin:/Users/juben/.local/share/mise/installs/postgres/18.3/bin:/usr/local/lib/ruby/gems/3.3.0/bin:/usr/local/opt/ruby/bin:/Users/juben/google-cloud-sdk/bin:/Users/juben/.yarn/bin:/Users/juben/.config/yarn/global/node_modules/.bin:/opt/anaconda3/bin:/opt/anaconda3/condabin:/Library/Frameworks/Python.framework/Versions/3.10/bin:/Library/Frameworks/Python.framework/Versions/3.9/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Applications/Blender.app/Contents/MacOS:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/opt/pkg/env/active/bin:/opt/pmk/env/global/bin:/Library/Apple/usr/bin:/Applications/VMware Fusion.app/Contents/Public:/usr/local/share/dotnet:~/.dotnet/tools:/usr/local/go/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/Users/juben/.cargo/bin:/Users/juben/flutter-sdk/flutter/bin:/Users/juben/.gem/bin:/Users/juben/Library/Android/sdk/platform-tools:/Users/juben/Downloads/Github/finance-tracker/node_modules/.bin:/Users/juben/cs107e_home/cs107e.github.io/cs107e/bin:/Users/juben/.pub-cache/bin
+
+Yarn version: 
+  1.22.19
+
+Node version: 
+  25.9.0
+
+Platform: 
+  darwin x64
+
+Trace: 
+  SyntaxError: /Users/juben/Downloads/Github/finance-tracker/package.json: Expected ',' or '}' after property value in JSON at position 78 (line 6 column 4)
+      at JSON.parse (<anonymous>)
+      at /Users/juben/.yarn/lib/cli.js:1629:59
+      at Generator.next (<anonymous>)
+      at step (/Users/juben/.yarn/lib/cli.js:310:30)
+      at /Users/juben/.yarn/lib/cli.js:321:13
+
+npm manifest: 
+  {
+    "name": "app",
+    "private": "true",
+    "browserslist": [
+      "defaults"
+    ]
+
+yarn manifest: 
+  No manifest
+
+Lockfile: 
+  No lockfile
