@@ -125,8 +125,8 @@ GEM
       tzinfo
     ffi (1.17.4)
     ffi (1.17.4-x86_64-linux-gnu)
-    font-awesome-rails (4.7.0.9)
-      railties (>= 3.2, < 9.0)
+    finnhub_ruby (2.0.6)
+      json (~> 2.3)
     fugit (1.12.1)
       et-orbi (~> 1.4)
       raabro (~> 1.4)
@@ -389,7 +389,7 @@ DEPENDENCIES
   debug
   devise
   devise-bootstrap-views (~> 1.0)
-  font-awesome-rails
+  finnhub_ruby (~> 2.0.0)
   image_processing (~> 1.2)
   importmap-rails
   jbuilder
@@ -450,7 +450,7 @@ CHECKSUMS
   et-orbi (1.4.0) sha256=6c7e3c90779821f9e3b324c5e96fda9767f72995d6ae435b96678a4f3e2de8bc
   ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
   ffi (1.17.4-x86_64-linux-gnu) sha256=9d3db14c2eae074b382fa9c083fe95aec6e0a1451da249eab096c34002bc752d
-  font-awesome-rails (4.7.0.9) sha256=b45044908fbf3178b8d84fbae415dae4b9bf847612bcb1170d88ed13842c8732
+  finnhub_ruby (2.0.6) sha256=88ae84d02ff796b27619218f67ba077e65beefee2a2916d1f3799c6259443133
   fugit (1.12.1) sha256=5898f478ede9b415f0804e42b8f3fd53f814bd85eebffceebdbc34e1107aaf68
   globalid (1.3.0) sha256=05c639ad6eb4594522a0b07983022f04aa7254626ab69445a0e493aa3786ff11
   i18n (1.14.8) sha256=285778639134865c5e0f6269e0b818256017e8cde89993fdfcbfb64d088824a5

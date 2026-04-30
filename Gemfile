@@ -67,6 +67,6 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "font-awesome-rails"
 gem 'devise'
 gem 'devise-bootstrap-views', '~> 1.0'
+gem 'finnhub_ruby', '~> 2.0.0'

@@ -8,9 +8,9 @@
         <td><strong>Name: </strong> <%= @user.full_name %></td>
         <td><strong>Email: </strong> <%= @user.email %></td>
         <td>
-          <% if current_user.not_friends_with?(@user.id) %>
+          <% if current_user.not_friends_with?(@user.id) and current_user != @user %>
             <%= link_to 'Follow friend?', friendships_path(friend: @user),
-                          class: "btn btn-sm btn-success", method: :post %>
+                          class: "btn btn-sm btn-success", data: { turbo_method: :post } %>
           <% else %>
             <span class="badge badge-secondary">
               You are friends
