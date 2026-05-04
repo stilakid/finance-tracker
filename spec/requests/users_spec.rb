@@ -1,4 +1,5 @@
-require 'rails_helper'
+require 'swagger_helper'
+
 
 RSpec.describe "Users", type: :request do
   let!(:user) { create(:user, email: "user1@test.com") }
@@ -18,103 +19,143 @@ RSpec.describe "Users", type: :request do
 
 
 
+  path '/users' do
+    get 'list users' do
+      tags 'Users'
+      produces 'application/json', 'text/html'
 
-  # Index
-  describe "GET /users" do
-    context "HTML request" do
-      it "renders successfully" do
-        get users_path, as: :html
-        expect(response).to have_http_status(:ok)
-        expect(response.media_type).to eq("text/html")
+      response(200, 'users found') do
 
-        expect(response.body).to include("user1@test.com")
-        expect(response.body).to include("user2@test.com")
-        expect(response.body).to include("user3@test.com")
-      end
-    end
+        context "HTML request" do
+          let(:Accept) { 'text/html' }
+          it "renders successfully" do |example|
+            submit_request(example.metadata)
 
-    context "JSON request" do
-      it "renders successfully" do
-        get users_path, as: :json
-        expect(response).to have_http_status(:ok)
-        expect(response.media_type).to eq("application/json")
+            expect(response).to have_http_status(:ok)
+            expect(response.media_type).to eq("text/html")
 
-        json = JSON.parse(response.body)
-        expect(json.length).to eq(3)
+            expect(response.body).to include("user1@test.com")
+            expect(response.body).to include("user2@test.com")
+            expect(response.body).to include("user3@test.com")
+          end
+        end
 
-        expect(response.body).to include(user.first_name)
-        emails = json.map { |u| u["email"] }
-        expect(emails).to include("user1@test.com", "user2@test.com", "user3@test.com")
+        context "JSON request" do
+          schema type: :array,
+                 items: {
+                   type: :object,
+                   properties: {
+                     id: { type: :integer },
+                     email: { type: :string },
+                     first_name: { type: :string },
+                     last_name: { type: :string },
+                   },
+                   required: [
+                     :id,:email,:first_name,:last_name
+                   ]
+                 }
+          let(:Accept) { 'application/json' }
+          it "renders successfully" do |example|
+            submit_request(example.metadata)
+            assert_response_matches_metadata(example.metadata)
+
+            expect(response).to have_http_status(:ok)
+            expect(response.media_type).to eq("application/json")
+
+            json = JSON.parse(response.body)
+            expect(json.length).to eq(3)
+
+            expect(response.body).to include(user.first_name)
+            emails = json.map { |u| u["email"] }
+            expect(emails).to include("user1@test.com", "user2@test.com", "user3@test.com")
+          end
+        end
       end
     end
   end
 
+  path '/users/{id}' do
+    parameter name: 'id', in: :path, type: :string, description: 'id'
+    get 'show user' do
+      tags 'Users'
+      produces 'application/json', 'text/html'
 
+      response(200, 'user found') do
+        let(:id) { user.id}
 
+        context "when user exists" do
+          context "HTML request" do
+            let(:Accept) { 'text/html' }
+            it "renders successfully with tracked stocks" do |example|
+              submit_request(example.metadata)
 
-  # Show
-  describe "GET /users/:id" do
-    context "when user exists" do
-      context "HTML request" do
-        it "renders successfully with tracked stocks" do
-          get user_path(user), as: :html
+              expect(response).to have_http_status(:ok)
+              expect(response.media_type).to eq("text/html")
 
-          expect(response).to have_http_status(:ok)
-          expect(response.media_type).to eq("text/html")
+              user.stocks.each do |stock|
+                expect(response.body).to include(stock.ticker)
+              end
+            end
+          end
 
-          user.stocks.each do |stock|
-            expect(response.body).to include(stock.ticker)
+          context "JSON request" do
+            schema type: :object,
+                   properties: {
+                     id: { type: :integer },
+                     email: { type: :string },
+                     first_name: { type: :string },
+                     last_name: { type: :string },
+                   },
+                   required: [
+                     :id,:email,:first_name,:last_name
+                   ]
+            let(:Accept) { 'application/json' }
+            it "returns user data" do |example|
+              submit_request(example.metadata)
+              assert_response_matches_metadata(example.metadata)
+
+              expect(response).to have_http_status(:ok)
+              expect(response.media_type).to eq("application/json")
+
+              json = JSON.parse(response.body)
+              expect(json["id"]).to eq(user.id)
+            end
           end
         end
       end
 
-      context "JSON request" do
-        it "returns user data" do
-          get user_path(user), as: :json
+      response(404, 'user not found') do
+        let(:id) { -1 }
+        context "when user does NOT exist" do
+          context "HTML request" do
+            let(:Accept) { 'text/html' }
+            it "redirects to user_not_found_path" do |example|
+              submit_request(example.metadata)
 
-          expect(response).to have_http_status(:ok)
-          expect(response.media_type).to eq("application/json")
+              expect(response).to redirect_to(user_not_found_path)
+            end
+          end
 
-          json = JSON.parse(response.body)
-          expect(json["id"]).to eq(user.id)
-        end
-      end
-    end
+          context "JSON request" do
+            schema type: :object,
+                   properties: {
+                     error: { type: :string },
+                   },
+                   required: [:error]
+            let(:Accept) { 'application/json' }
+            it "returns error JSON with 404" do |example|
+              submit_request(example.metadata)
+              assert_response_matches_metadata(example.metadata)
 
-    context "when user does NOT exist" do
-      let(:invalid_id) { -1 }
+              expect(response).to have_http_status(:not_found)
+              expect(response.media_type).to eq("application/json")
 
-      context "HTML request" do
-        it "redirects to user_not_found_path" do
-          get user_path(invalid_id), as: :html
-
-          expect(response).to redirect_to(user_not_found_path)
-        end
-      end
-
-      context "JSON request" do
-        it "returns error JSON with 404" do
-          get user_path(invalid_id), as: :json
-
-          expect(response).to have_http_status(:not_found)
-          expect(response.media_type).to eq("application/json")
-
-          json = JSON.parse(response.body)
-          expect(json["error"]).to eq("User not found")
+              json = JSON.parse(response.body)
+              expect(json["error"]).to eq("User not found")
+            end
+          end
         end
       end
     end
   end
 end
-
-#
-# describe "GET /search_friend" do
-#   context "" do
-#     it "" do
-#       get search_friend_path, as: :html
-#
-#
-#     end
-#   end
-# end
-

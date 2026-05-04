@@ -81,3 +81,4 @@ gem "will_paginate"
 gem "rubocop", require: false
 gem 'rswag-api'
 gem 'rswag-ui'
+gem 'blueprinter'
