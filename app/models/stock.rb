@@ -6,13 +6,13 @@ class Stock < ApplicationRecord
 
   def self.new_lookup(ticker_symbol)
     FinnhubRuby.configure do |config|
-      config.api_key['api_key'] = Rails.application.credentials.finnhub_client[:api_key]
+      config.api_key["api_key"] = Rails.application.credentials.finnhub_client[:api_key]
     end
 
     client = FinnhubRuby::DefaultApi.new(api_key: Rails.application.credentials.finnhub_client[:api_key])
 
     begin
-      new(ticker: ticker_symbol, name: client.company_profile2({symbol: ticker_symbol})["name"], last_price: client.quote(ticker_symbol)["c"].to_f)
+      new(ticker: ticker_symbol, name: client.company_profile2({ symbol: ticker_symbol })["name"], last_price: client.quote(ticker_symbol)["c"].to_f)
     rescue => exception
       nil
     end
@@ -29,11 +29,11 @@ class Stock < ApplicationRecord
 
 
   def self.ticker_matches(param)
-    matches('ticker', param)
+    matches("ticker", param)
   end
 
   def self.name_matches(param)
-    matches('name', param)
+    matches("name", param)
   end
 
   # Returns an array of matches.
@@ -41,5 +41,4 @@ class Stock < ApplicationRecord
   def self.matches(field_name, param)
     where("#{field_name} like ?", "%#{param}%")
   end
-
 end

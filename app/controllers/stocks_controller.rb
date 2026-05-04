@@ -29,18 +29,18 @@ class StocksController < ApplicationController
 
       if @stock
         respond_to do |format|
-          format.html { render partial: 'users/result' }
+          format.html { render partial: "users/result" }
         end
       else
         respond_to do |format|
           flash.now[:alert] = "Please enter a valid symbol to search"
-          format.html { render partial: 'users/result' }
+          format.html { render partial: "users/result" }
         end
       end
     else
       respond_to do |format|
         flash.now[:alert] = "Please enter a symbol to search"
-        format.html { render partial: 'users/result' }
+        format.html { render partial: "users/result" }
       end
     end
   end
@@ -50,9 +50,8 @@ class StocksController < ApplicationController
 
   def respond_with_stocks_list
     respond_to do |format|
-      format.html { render partial: 'stocks/result' }
+      format.html { render partial: "stocks/result" }
       format.json { render json: @stocks }
     end
   end
-
 end

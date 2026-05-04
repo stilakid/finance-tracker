@@ -1,10 +1,9 @@
 class UsersController < ApplicationController
-
   def index
     @users = User.all
     respond_to do |format|
       format.html
-      format.json { render :json => @users }
+      format.json { render json: @users }
     end
   end
 
@@ -26,9 +25,9 @@ class UsersController < ApplicationController
       format.html
       format.json do
         render json: @user.as_json(
-          only: [:id, :email, :first_name, :last_name],
+          only: [ :id, :email, :first_name, :last_name ],
           include: {
-            stocks: { only: [:ticker, :name, :last_price] }
+            stocks: { only: [ :ticker, :name, :last_price ] }
           }
         )
       end
@@ -50,18 +49,18 @@ class UsersController < ApplicationController
       @friends = current_user.except_current_user(@friends)
       if @friends
         respond_to do |format|
-          format.html { render partial: 'users/friend_result' }
+          format.html { render partial: "users/friend_result" }
         end
       else
         respond_to do |format|
           flash.now[:alert] = "Couldn't find user"
-          format.html { render partial: 'users/friend_result' }
+          format.html { render partial: "users/friend_result" }
         end
       end
     else
       respond_to do |format|
         flash.now[:alert] = "Please enter a friend name or email to search"
-        format.html { render partial: 'users/friend_result' }
+        format.html { render partial: "users/friend_result" }
       end
     end
   end

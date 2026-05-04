@@ -2,8 +2,8 @@ require 'rails_helper'
 
 RSpec.describe "UserStocks", type: :request do
   let!(:user) { create(:user) }
-  let!(:stock_NVDA) { create(:stock, ticker: "Jubwn", name: "NVIDIA" ) }
-  let!(:stock_AAPL) { build(:stock, ticker: "AAPL", name: "Apple Inc" ) }
+  let!(:stock_NVDA) { create(:stock, ticker: "NVDA", name: "NVIDIA") }
+  let!(:stock_AAPL) { build(:stock, ticker: "AAPL", name: "Apple Inc") }
 
   before do
     # bypass user authentication
@@ -11,7 +11,7 @@ RSpec.describe "UserStocks", type: :request do
     sign_in user
 
     # loads web mock stub api responses
-    stub_stock_api(ticker: "NVDA")
+    stub_stock_api(ticker: "MSFT")
   end
 
 
@@ -23,8 +23,8 @@ RSpec.describe "UserStocks", type: :request do
       end
 
       it "sends a get request for new data if stock not in db already" do
-        expect(Stock).to receive(:new_lookup).with("NVDA").and_call_original
-        post user_stocks_path, params: { ticker: "NVDA" }, headers: {}
+        expect(Stock).to receive(:new_lookup).with("MSFT").and_call_original
+        post user_stocks_path, params: { ticker: "MSFT" }, headers: {}
       end
     end
 
@@ -66,7 +66,5 @@ RSpec.describe "UserStocks", type: :request do
         expect(response.media_type).to eq("text/html")
       end
     end
-
-
   end
 end

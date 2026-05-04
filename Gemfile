@@ -56,9 +56,9 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   gem "rspec-rails"
-  gem 'factory_bot_rails'
-  gem 'faker'
-
+  gem "factory_bot_rails"
+  gem "faker"
+  gem 'rswag-specs'
 end
 
 group :development do
@@ -71,11 +71,13 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
   gem "webmock"
-  gem 'pry', '~> 0.15.0'
+  gem "pry", "~> 0.15.0"
 end
 
-gem 'devise'
-gem 'devise-bootstrap-views', '~> 1.0'
-gem 'finnhub_ruby', '~> 2.0.0'
-gem 'will_paginate'
-
+gem "devise"
+gem "devise-bootstrap-views", "~> 1.0"
+gem "finnhub_ruby", "~> 2.0.0"
+gem "will_paginate"
+gem "rubocop", require: false
+gem 'rswag-api'
+gem 'rswag-ui'

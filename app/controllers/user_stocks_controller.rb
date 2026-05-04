@@ -12,7 +12,7 @@ class UserStocksController < ApplicationController
     # redirect_to my_portfolio_path
 
     respond_to do |format|
-      format.html { render partial: 'users/result' }
+      format.html { render partial: "users/result" }
       # format.json { render json: {"hi": "there"} }
       format.json { render json: current_user.stocks }
     end
@@ -27,5 +27,4 @@ class UserStocksController < ApplicationController
     flash[:notice] = "#{stock.ticker} was successfully removed from portfolio"
     redirect_to my_portfolio_path
   end
-
 end

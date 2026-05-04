@@ -11,8 +11,8 @@ module WebmockStubs
       ).to_return(
         status: 200,
         body: {
-          name: "NVIDIA Corporation",
-          ticker: "NVDA",
+          name: "#{ticker} Corporation",
+          ticker: ticker,
           country: "US",
           marketCapitalization: 1000000
         }.to_json,
