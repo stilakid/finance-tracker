@@ -1,0 +1,31 @@
+<div class="results-block">
+  <%= render 'layouts/messages' %>
+</div>
+
+<% if @users %>
+    <div class="row">
+      <div class="col-9">
+        <table class="table table-bordered table-hover">
+          <thead>
+          <tr>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Actions</td>
+          </tr>
+          </thead>
+          <tbody>
+          <% @users.each do |user| %>
+            <tr>
+              <td><%= user.full_name %></td>
+              <td><%= user.email %></td>
+              <td>
+                <%= link_to "View Profile", user_path(user),
+                            class: "btn btn-sm btn-success", data: { turbo_frame: "_top"} %>
+              </td>
+            </tr>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+<% end %>

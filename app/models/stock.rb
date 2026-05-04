@@ -14,22 +14,32 @@ class Stock < ApplicationRecord
     begin
       new(ticker: ticker_symbol, name: client.company_profile2({symbol: ticker_symbol})["name"], last_price: client.quote(ticker_symbol)["c"].to_f)
     rescue => exception
-      return nil
+      nil
     end
   end
-
-  #
-  # def self.new_lookup(ticker_symbol)
-  #   client = IEX::Api::Client.new(publishable_token: Rails.application.credentials.iex_client[:sandbox_api_key],
-  #                                 endpoint: 'https://sandbox.iexapis.com/v1')
-  #   begin
-  #     new(ticker: ticker_symbol, name: client.company(ticker_symbol).company_name, last_price: client.price(ticker_symbol))
-  #   rescue => exception
-  #     return nil
-  #   end
-  # end
 
   def self.check_db(ticker_symbol)
     where(ticker: ticker_symbol).first
   end
+
+  def self.search_db(param)
+    param.strip!
+    (ticker_matches(param) + name_matches(param)).uniq
+  end
+
+
+  def self.ticker_matches(param)
+    matches('ticker', param)
+  end
+
+  def self.name_matches(param)
+    matches('name', param)
+  end
+
+  # Returns an array of matches.
+  # Returns an empty array if no matches are found.
+  def self.matches(field_name, param)
+    where("#{field_name} like ?", "%#{param}%")
+  end
+
 end

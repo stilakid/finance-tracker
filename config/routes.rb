@@ -5,10 +5,13 @@ Rails.application.routes.draw do
   root 'welcome#index'
   get 'my_portfolio', to: 'users#my_portfolio'
   get 'search_stock', to: 'stocks#search'
+  get 'list_stock', to: 'stocks#list_stock'
+  get 'search_stocks', to: 'stocks#search_stocks'
   get 'my_friends', to: 'users#my_friends'
   get 'search_friend', to: 'users#search'
+  get 'user_not_found', to: 'users#user_not_found'
   resources :friendships, only: [:create, :destroy]
-  resources :users, only: [:show]
+  resources :users, only: [:show, :index]
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.

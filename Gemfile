@@ -54,6 +54,11 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  gem "rspec-rails"
+  gem 'factory_bot_rails'
+  gem 'faker'
+
 end
 
 group :development do
@@ -65,8 +70,12 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  gem "webmock"
+  gem 'pry', '~> 0.15.0'
 end
 
 gem 'devise'
 gem 'devise-bootstrap-views', '~> 1.0'
 gem 'finnhub_ruby', '~> 2.0.0'
+gem 'will_paginate'
+

@@ -1,0 +1,23 @@
+<div class="row">
+  <div class="col-9">
+
+    <%= form_with url: search_stocks_path, method: :get,
+                  data: { turbo_frame: "stock_search_results" },
+                  class: "py-3" do %>
+      <div class="form-group row">
+        <div class="col-11">
+          <%= text_field_tag :stock, params[:stock], placeholder: "Stock ticker symbol", autofocus: true, class: "form-control form-control-lg" %>
+        </div>
+        <div class="col-1">
+          <%= button_tag type: :submit, class: "btn btn-success" do %>
+            Search
+          <% end %>
+        </div>
+      </div>
+
+    <% end %>
+    <%= turbo_frame_tag "stock_search_results" do %>
+      <% render 'result' %>
+    <% end %>
+  </div>
+</div>

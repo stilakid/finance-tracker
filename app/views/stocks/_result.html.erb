@@ -1,0 +1,23 @@
+<%= turbo_frame_tag "stock_search_results" do %>
+  <% if @stocks && !@stocks.empty? %>
+    <table class="table table-bordered table-hover">
+      <thead>
+      <tr>
+        <th scope="col">Ticker</th>
+        <th scope="col">Name</th>
+        <th scope="col">Price</th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @stocks.each do |stock| %>
+        <tr>
+          <th scope="row"><%= stock.ticker %></th>
+          <td><%= stock.name %></td>
+          <td><%= stock.last_price %></td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  <% end %>
+  <%#= will_paginate @stocks %>
+<% end %>
