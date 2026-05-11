@@ -71,7 +71,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
   gem "webmock"
-  gem "pry", "~> 0.15.0"
+  gem "pry", "~> 0.16.0"
 end
 
 gem "devise"
